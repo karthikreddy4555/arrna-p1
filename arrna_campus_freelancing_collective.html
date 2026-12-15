@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ARRNA. — Campus Freelancing Collective</title>
+
+  <!-- Mixed Expressive & Architectural Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F8F4',
+            aubergine: '#1B1026',
+            teal: '#005F6B',
+            orchid: '#E6007A',
+            chartreuse: '#C6F624',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', '"Anton"', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --alabaster: #F7F8F4;
+      --aubergine: #1B1026;
+      --teal: #005F6B;
+      --orchid: #E6007A;
+      --chartreuse: #C6F624;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html, body {
+      background-color: var(--alabaster);
+      color: var(--aubergine);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Archival Paper Grain Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle Magnetic Cursor Halo (Desktop) */
+    #cursor-halo {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 90;
+      border: 1.5px solid rgba(230, 0, 122, 0.45);
+      background: radial-gradient(circle, rgba(198, 246, 36, 0.14), transparent 70%);
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.18s var(--ease-apple), border-color 0.2s ease, opacity 0.2s ease;
+      opacity: 0;
+    }
+    #cursor-halo.active {
+      transform: translate(-50%, -50%) scale(1.65);
+      border-color: rgba(198, 246, 36, 0.85);
+    }
+
+    /* =========================================================
+       SLEEK 1.1s INTRO SWEEP CURTAIN
+       ========================================================= */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #1B1026;
+      color: #F7F8F4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.85s var(--ease-apple), opacity 0.45s ease;
+    }
+    #intro-curtain.cleared {
+      transform: translateY(-102%);
+      pointer-events: none;
+    }
+    .intro-bar {
+      width: 140px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      border-radius: 99px;
+    }
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #005F6B, #E6007A, #C6F624);
+      animation: sweepFill 0.95s var(--ease-apple) forwards;
+    }
+    @keyframes sweepFill {
+      to { width: 100%; }
+    }
+
+    /* =========================================================
+       ADAPTIVE APPLE FROSTED-GLASS NAVBAR
+       ========================================================= */
+    .nav-pill {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .nav-pill.light-glass {
+      background: rgba(247, 248, 244, 0.78);
+      border: 1px solid rgba(27, 16, 38, 0.1);
+      color: #1B1026;
+      box-shadow: 0 12px 32px rgba(27, 16, 38, 0.08);
+    }
+    .nav-pill.dark-glass {
+      background: rgba(27, 16, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FAFAFA;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    /* =========================================================
+       HERO TYPOGRAPHY & ANIMATED ORCHID SLASH
+       ========================================================= */
+    .slash-path {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawSlash 0.9s var(--ease-apple) 1.05s forwards;
+    }
+    @keyframes drawSlash {
+      to { stroke-dashoffset: 0; }
+    }
+    .pop-chartreuse {
+      animation: springPop 0.7s var(--ease-spring) 1.25s both;
+    }
+    @keyframes springPop {
+      0% { opacity: 0; transform: scale(0.86) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    /* =========================================================
+       APPLE FROSTED GLASS CARDS & 3D TILT
+       ========================================================= */
+    .glass-light {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 42px rgba(27, 16, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .glass-dark {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s var(--ease-apple), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* =========================================================
+       PART 2 LIGHT-TO-DARK SILK/WATERCOLOR TRANSITION
+       ========================================================= */
+    .story-transition-bg {
+      background:
+        radial-gradient(ellipse 60% 35% at 15% 42%, rgba(0, 95, 107, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 32% at 88% 55%, rgba(230, 0, 122, 0.22), transparent 70%),
+        radial-gradient(ellipse 80% 35% at 50% 78%, rgba(0, 95, 107, 0.42), transparent 72%),
+        linear-gradient(180deg, #F7F8F4 0%, #F2F5F2 36%, #D7E5E5 54%, #53254B 74%, #1B1026 90%, #1B1026 100%);
+    }
+
+    /* =========================================================
+       3D GLOWING SCULPTURAL GUILD ORBS
+       ========================================================= */
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orb-float { animation: orbFloat 5s ease-in-out infinite; }
+    .orb-spin { transform-origin: center; animation: slowSpin 16s linear infinite; }
+    .guild-card.active {
+      border-color: rgba(198, 246, 36, 0.7);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 0 0 1px rgba(198, 246, 36, 0.35), 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================================
+       GALLERY WIRE & SWAYING CLIPPED FRAMES
+       ========================================================= */
+    @keyframes gentleSwayA {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+    @keyframes gentleSwayB {
+      0%, 100% { transform: rotate(2deg); }
+      50% { transform: rotate(-1.8deg); }
+    }
+    .gallery-frame {
+      transform-origin: top center;
+      transition: transform 0.4s var(--ease-apple), box-shadow 0.35s ease;
+    }
+    .sway-a { animation: gentleSwayA 6.5s ease-in-out infinite; }
+    .sway-b { animation: gentleSwayB 7.2s ease-in-out infinite 0.6s; }
+    .gallery-frame:hover {
+      animation-play-state: paused;
+      transform: rotate(0deg) translateY(-10px) scale(1.03) !important;
+      z-index: 20;
+    }
+
+    /* =========================================================
+       EVENT PASSES WITH SIDE PUNCH NOTCHES & PERFORATION
+       ========================================================= */
+    .event-pass {
+      position: relative;
+      mask-image: radial-gradient(circle 12px at 100% 50%, transparent 11.5px, black 12px),
+                  radial-gradient(circle 12px at 0% 50%, transparent 11.5px, black 12px);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+
+    /* =========================================================
+       3D ARCHITECTURAL WIREFRAME HIRE PORTAL
+       ========================================================= */
+    .hire-portal {
+      background:
+        linear-gradient(135deg, rgba(230, 0, 122, 0.16), rgba(27, 16, 38, 0.9) 48%, rgba(0, 95, 107, 0.24));
+      box-shadow:
+        0 0 40px rgba(230, 0, 122, 0.18),
+        0 0 50px rgba(0, 95, 107, 0.2),
+        inset 0 0 24px rgba(255, 255, 255, 0.05);
+    }
+
+    /* =========================================================
+       SCROLL REVEALS, FAQ & MODALS
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s var(--ease-apple), transform 0.8s var(--ease-apple);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s var(--ease-apple);
+    }
+    .faq-item[data-open="true"] .faq-body { grid-template-rows: 1fr; }
+    .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(22px) scale(0.96);
+      transition: transform 0.36s var(--ease-apple);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Confetti Sparkles */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 95;
+      border-radius: 2px;
+      animation: sparkleBurst 0.85s var(--ease-apple) forwards;
+    }
+    @keyframes sparkleBurst {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Photo Slot Upload Button */
+    .photo-upload-btn {
+      opacity: 0.9;
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+    @media (hover: hover) {
+      .photo-slot .photo-upload-btn { opacity: 0; }
+      .photo-slot:hover .photo-upload-btn { opacity: 1; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      #intro-curtain { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-aubergine selection:bg-chartreuse selection:text-aubergine">
+
+  <!-- Archival Paper Grain -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Subtle Desktop Magnetic Cursor Halo -->
+  <div id="cursor-halo" class="hidden lg:block" aria-hidden="true"></div>
+
+  <!-- Hidden Shared File Input for Local Photo Uploads (All 8 Slots) -->
+  <input type="file" id="global-photo-input" accept="image/*" class="hidden" />
+
+  <!-- =========================================================
+       SLEEK 1.1s INTRO SWEEP CURTAIN (CLICK TO SKIP)
+       ========================================================= -->
+  <div id="intro-curtain" role="dialog" aria-label="Opening Arrna">
+    <div class="text-center space-y-4">
+      <div class="font-display font-extrabold text-6xl sm:text-7xl tracking-tight text-alabaster">
+        ARRNA<span class="inline-block w-3 h-3 bg-orchid ml-1"></span>
+      </div>
+      <div class="intro-bar mx-auto">
+        <div class="intro-bar-fill"></div>
+      </div>
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-alabaster/50">click anywhere to skip</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY FLOATING APPLE FROSTED-GLASS NAVBAR
+       ========================================================= -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4">
+    <div id="navbar-pill" class="nav-pill light-glass max-w-5xl mx-auto rounded-full px-4 sm:px-6 h-14 flex items-center justify-between">
+      <!-- Left: Bold ARRNA. with Hot Orchid square period -->
+      <a href="#top" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight flex items-baseline">
+        ARRNA<span class="inline-block w-2 h-2 bg-orchid ml-0.5"></span>
+      </a>
+
+      <!-- Center: Clean Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium opacity-85">
+        <a href="#story-flow" class="hover:text-orchid transition-colors">Story</a>
+        <a href="#guilds" class="hover:text-orchid transition-colors">Guilds</a>
+        <a href="#showcase" class="hover:text-orchid transition-colors">Showcase</a>
+        <a href="#events" class="hover:text-orchid transition-colors">Events</a>
+        <a href="#faq" class="hover:text-orchid transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Right: Sleek Aubergine Pill + Mobile Hamburger -->
+      <div class="flex items-center gap-2.5">
+        <button data-open-modal="join-modal" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-aubergine text-alabaster text-xs sm:text-sm font-semibold border border-white/15 hover:scale-[1.03] active:scale-95 transition-transform">
+          <span>Join Arrna</span>
+          <span class="w-2 h-2 rounded-full bg-chartreuse animate-pulse"></span>
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden w-10 h-10 rounded-full border border-current/20 flex flex-col items-center justify-center gap-1.5">
+          <span class="w-4 h-0.5 bg-current rounded-full"></span>
+          <span class="w-4 h-0.5 bg-current rounded-full"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Frosted Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-40 bg-aubergine/95 backdrop-blur-xl text-alabaster pt-24 pb-10 px-6 flex flex-col justify-between translate-x-full transition-transform duration-300 md:hidden">
+    <nav class="flex flex-col gap-2">
+      <a href="#story-flow" class="drawer-link font-display text-4xl font-extrabold py-2.5 border-b border-white/10 flex justify-between items-center">THE STORY <span class="font-mono text-xs text-chartreuse">01</span></a>
+      <a href="#guilds" class="drawer-link font-display text-4xl font-extrabold py-2.5 border-b border-white/10 flex justify-between items-center">SKILL GUILDS <span class="font-mono text-xs text-orchid">02</span></a>
+      <a href="#showcase" class="drawer-link font-display text-4xl font-extrabold py-2.5 border-b border-white/10 flex justify-between items-center">SHOWCASE <span class="font-mono text-xs text-chartreuse">03</span></a>
+      <a href="#events" class="drawer-link font-display text-4xl font-extrabold py-2.5 border-b border-white/10 flex justify-between items-center">EVENTS <span class="font-mono text-xs text-orchid">04</span></a>
+      <a href="#faq" class="drawer-link font-display text-4xl font-extrabold py-2.5 border-b border-white/10 flex justify-between items-center">FAQ <span class="font-mono text-xs text-white/50">05</span></a>
+    </nav>
+    <div class="space-y-3">
+      <button data-open-modal="join-modal" class="drawer-link w-full py-3.5 rounded-full bg-chartreuse text-aubergine font-bold text-sm">Join Arrna &rarr;</button>
+      <button data-open-modal="hire-modal" class="drawer-link w-full py-3.5 rounded-full border border-white/25 text-alabaster font-semibold text-sm">Hire Arrna Talent</button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================
+         PART 1 — HERO & STORY OPENING (ALABASTER MIST #F7F8F4)
+         ========================================================= -->
+    <section id="hero" class="relative pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden bg-alabaster">
+      <!-- Sculptural Translucent Teal & Orchid Glass Ribbon (Background SVG) -->
+      <svg class="absolute top-0 right-0 w-[92%] sm:w-[70%] lg:w-[58%] h-full pointer-events-none opacity-85" viewBox="0 0 700 920" fill="none" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="glassRibbonTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#005F6B" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#22B8CF" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#E6007A" stop-opacity="0.48" />
+          </linearGradient>
+          <linearGradient id="glassRibbonOrchid" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#E6007A" stop-opacity="0.45" />
+            <stop offset="55%" stop-color="#005F6B" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#E6007A" stop-opacity="0.55" />
+          </linearGradient>
+        </defs>
+        <path d="M460 -20 C 310 120, 560 240, 390 400 C 220 560, 620 620, 410 780 C 310 860, 260 900, 240 940" stroke="url(#glassRibbonTeal)" stroke-width="76" stroke-linecap="round" />
+        <path d="M485 -10 C 335 130, 585 250, 415 410 C 245 570, 645 630, 435 790 C 335 870, 285 910, 265 950" stroke="url(#glassRibbonOrchid)" stroke-width="26" stroke-linecap="round" />
+        <path d="M470 -20 C 320 120, 570 240, 400 400 C 230 560, 630 620, 420 780 C 320 860, 270 900, 250 940" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.65" />
+      </svg>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <!-- Top-Left Architectural Pen Note (NO cohort pill badge) -->
+        <p class="font-sans text-xs sm:text-sm text-aubergine/70 mb-6 sm:mb-8 tracking-tight">
+          scroll to see how students<br />turn craft into income <span class="text-teal font-bold">&darr;</span>
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-start">
+
+          <!-- Left Column: Staggered Mixed Kinetic Typography + Arched Photo Slot 02 -->
+          <div class="lg:col-span-6 space-y-6">
+            <h1 class="leading-[0.9] tracking-tight">
+              <span class="block font-display font-extrabold text-[3.8rem] sm:text-[5.2rem] lg:text-[5.8rem] text-aubergine">
+                STOP WAITING
+              </span>
+              <span class="block font-display font-extrabold text-[3.8rem] sm:text-[5.2rem] lg:text-[5.8rem] text-aubergine">
+                FOR A
+                <span class="relative inline-block">
+                  DEGREE.
+                  <!-- Animated Electric Hot Orchid Diagonal Ink Slash -->
+                  <svg class="absolute -inset-x-2 top-1/2 -translate-y-1/2 w-[108%] h-10 overflow-visible pointer-events-none" viewBox="0 0 240 44" fill="none">
+                    <path class="slash-path" d="M6 34 C 70 24, 160 14, 234 8" stroke="#E6007A" stroke-width="7" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </span>
+
+              <!-- Offset Mature Script in Deep Peacock Teal -->
+              <span class="block font-script font-bold text-[2.8rem] sm:text-[3.7rem] text-teal leading-[1.05] mt-2 sm:pl-2">
+                Make Weirdly<br />Good Work.
+              </span>
+
+              <!-- Bold GET PAID. inside Acid Chartreuse Highlight Block -->
+              <span class="pop-chartreuse inline-block bg-chartreuse text-aubergine font-display font-extrabold text-[3.6rem] sm:text-[4.8rem] px-4 py-1 mt-3 leading-none">
+                GET PAID.
+              </span>
+            </h1>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#story-flow" class="px-6 py-3 rounded-full bg-aubergine text-alabaster text-sm font-semibold hover:bg-teal transition-colors">
+                Follow the Story &darr;
+              </a>
+              <a href="#showcase" class="px-6 py-3 rounded-full glass-light text-aubergine text-sm font-semibold hover:border-orchid/50 transition-colors">
+                Inspect Student Work
+              </a>
+            </div>
+
+            <!-- DEDICATED PHOTO SLOT 02: Minimalist Arched Editorial Window -->
+            <div class="pt-6 sm:pt-8 max-w-[240px] sm:max-w-[260px]">
+              <div class="photo-slot relative group">
+                <div class="p-1.5 rounded-t-full rounded-b-xl border border-aubergine/20 bg-white/80 shadow-lg">
+                  <div class="relative aspect-[3/4] rounded-t-full rounded-b-lg overflow-hidden bg-gradient-to-br from-teal/20 to-aubergine/20">
+                    <img
+                      id="photo-slot-2"
+                      src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80"
+                      alt="Creator in Action"
+                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      onerror="this.style.opacity='0'"
+                    />
+                    <button
+                      type="button"
+                      data-upload-target="photo-slot-2"
+                      title="Upload your own photo"
+                      class="photo-upload-btn absolute bottom-3 right-3 w-9 h-9 rounded-full bg-aubergine/85 text-alabaster flex items-center justify-center shadow-md hover:bg-orchid"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-aubergine/65 mt-2">
+                  PHOTO 02 &mdash; CREATOR IN ACTION
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Photo Slot 01 + Floating 3D Apple Aluminum Laptop + Auto-Cycling Pill -->
+          <div class="lg:col-span-6 relative flex flex-col items-end space-y-8">
+            <!-- DEDICATED PHOTO SLOT 01: Sharp Apple-Rounded Framed Photo -->
+            <div class="photo-slot relative group w-48 sm:w-56 self-end">
+              <div class="p-1.5 rounded-2xl glass-light">
+                <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-orchid/20 to-teal/20">
+                  <img
+                    id="photo-slot-1"
+                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+                    alt="Studio Moment"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    onerror="this.style.opacity='0'"
+                  />
+                  <button
+                    type="button"
+                    data-upload-target="photo-slot-1"
+                    title="Upload your own photo"
+                    class="photo-upload-btn absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-aubergine/85 text-alabaster flex items-center justify-center shadow-md hover:bg-orchid"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-aubergine/65 mt-2 text-right">
+                PHOTO 01 &mdash; STUDIO MOMENT
+              </p>
+            </div>
+
+            <!-- Floating 3D Apple-Style Aluminum Laptop Centerpiece -->
+            <div id="hero-laptop-stage" class="relative w-full max-w-[460px] mx-auto lg:mr-0 pt-2" style="perspective: 1200px;">
+              <!-- Auto-Cycling Frosted Notification Pill -->
+              <div id="hero-win-pill" class="glass-light rounded-2xl px-4 py-2.5 flex items-center gap-3 absolute -top-4 left-0 sm:-left-6 z-20 transition-all duration-300 max-w-[260px]">
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">&#10003;</span>
+                <div class="leading-tight">
+                  <p id="pill-label" class="text-[11px] text-aubergine/65 font-medium">Client Invoice</p>
+                  <p id="pill-value" class="text-xs sm:text-sm font-bold text-aubergine">Paid &mdash; ₹15,000</p>
+                </div>
+              </div>
+
+              <!-- 3D Aluminum Laptop Body -->
+              <div id="hero-laptop-3d" class="transition-transform duration-200 ease-out" style="transform: rotateY(-10deg) rotateX(6deg);">
+                <!-- Screen Lid -->
+                <div class="rounded-t-2xl bg-[#1C1B22] p-2 sm:p-2.5 border-2 border-[#C8CCD4] shadow-2xl">
+                  <!-- Mini Interactive Figma-Style Canvas UI -->
+                  <div class="rounded-lg bg-[#121216] overflow-hidden border border-white/10">
+                    <!-- Top Chrome -->
+                    <div class="h-6 bg-[#1E1E24] px-3 flex items-center justify-between border-b border-white/10">
+                      <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-orchid"></span>
+                        <span class="w-2 h-2 rounded-full bg-chartreuse"></span>
+                        <span class="w-2 h-2 rounded-full bg-teal"></span>
+                      </div>
+                      <span class="font-mono text-[9px] text-white/50">Arrna_Client_Deck.fig</span>
+                      <span class="px-1.5 py-0.5 rounded bg-teal text-[8px] font-mono text-white">Share</span>
+                    </div>
+                    <!-- Workspace Grid -->
+                    <div class="grid grid-cols-12 h-44 sm:h-52">
+                      <!-- Left Layers -->
+                      <div class="col-span-3 bg-[#17171D] border-r border-white/10 p-2 space-y-1.5 font-mono text-[8px] text-white/55">
+                        <div class="text-chartreuse font-semibold">Frames</div>
+                        <div class="px-1.5 py-1 rounded bg-white/10 text-white">Hero_3D</div>
+                        <div class="px-1.5 py-1">Ribbon_Glass</div>
+                        <div class="px-1.5 py-1">Invoice_UI</div>
+                        <div class="px-1.5 py-1">Brand_Grid</div>
+                      </div>
+                      <!-- Center Artboard -->
+                      <div class="col-span-6 bg-[#F7F8F4] p-3 relative flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                          <span class="font-display font-extrabold text-sm text-aubergine">ARRNA.</span>
+                          <span class="w-10 h-2 rounded-full bg-chartreuse"></span>
+                        </div>
+                        <div class="my-auto grid grid-cols-2 gap-2">
+                          <div class="h-14 rounded-lg bg-gradient-to-br from-teal to-aubergine p-2 flex items-end">
+                            <span class="font-mono text-[7px] text-chartreuse">SHIP_01</span>
+                          </div>
+                          <div class="h-14 rounded-lg bg-gradient-to-br from-orchid/80 to-aubergine p-2 flex items-end">
+                            <span class="font-mono text-[7px] text-white">₹15K</span>
+                          </div>
+                        </div>
+                        <div class="h-2 w-2/3 rounded bg-aubergine/15"></div>
+                      </div>
+                      <!-- Right Inspector -->
+                      <div class="col-span-3 bg-[#17171D] border-l border-white/10 p-2 space-y-2 font-mono text-[8px] text-white/55">
+                        <div>Fill</div>
+                        <div class="grid grid-cols-2 gap-1">
+                          <span class="h-4 rounded bg-teal"></span>
+                          <span class="h-4 rounded bg-orchid"></span>
+                          <span class="h-4 rounded bg-chartreuse"></span>
+                          <span class="h-4 rounded bg-aubergine border border-white/20"></span>
+                        </div>
+                        <div class="pt-1">Radius: 16</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Aluminum Keyboard Deck -->
+                <div class="h-5 sm:h-6 rounded-b-2xl bg-gradient-to-b from-[#DFE2E7] to-[#BFC4CC] border-x border-b border-black/15 flex items-center justify-center shadow-lg">
+                  <div class="w-16 h-1 rounded-full bg-black/20"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curved/Angled Transition Text -->
+            <div class="w-full text-center lg:text-right pt-4">
+              <a href="#story-flow" class="inline-flex items-center gap-2 font-hand text-xl text-aubergine/80 hover:text-orchid transition-colors -rotate-3">
+                <span>Chapter 01 begins below</span>
+                <span>&darr;</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 2 — CHAPTER 02 • THE STORY FLOW & CHOOSE YOUR CRAFT
+         (ORGANIC LIGHT-TO-DARK SILK/WATERCOLOR TRANSITION)
+         ========================================================= -->
+    <section id="story-flow" class="story-transition-bg relative pt-16 sm:pt-24 pb-24 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+
+        <!-- Editorial Hairline Header -->
+        <div class="flex items-center justify-between border-b border-aubergine/15 pb-3 mb-16 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-aubergine/70">
+          <span>CHAPTER 02 &bull; THE STORY FLOW</span>
+          <span>02 / THE METHODOLOGY</span>
+        </div>
+
+        <!-- Winding Braided Ink & Silk Ribbon Spine Container -->
+        <div class="relative" id="story-spine-wrap">
+          <!-- Center Scroll-Animated SVG Spine (Desktop) -->
+          <svg class="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-[320px] h-full pointer-events-none" viewBox="0 0 320 1120" fill="none" preserveAspectRatio="none">
+            <path id="ribbon-silk-1" d="M160 0 C 260 130, 60 270, 160 410 C 260 550, 60 700, 160 850 C 230 960, 150 1040, 160 1120" stroke="#005F6B" stroke-width="26" stroke-linecap="round" stroke-opacity="0.28" />
+            <path id="ribbon-silk-2" d="M160 0 C 250 135, 70 275, 160 415 C 250 555, 70 705, 160 855 C 220 965, 155 1045, 160 1120" stroke="#E6007A" stroke-width="10" stroke-linecap="round" stroke-opacity="0.45" />
+            <path id="ribbon-ink" d="M160 0 C 255 130, 65 270, 160 410 C 255 550, 65 700, 160 850 C 225 960, 152 1040, 160 1120" stroke="#1B1026" stroke-width="2" stroke-linecap="round" />
+          </svg>
+
+          <!-- Alternating Asymmetric Story Grid -->
+          <div class="space-y-12 lg:space-y-16 relative z-10">
+
+            <!-- ROW 1: Card 01 (Left) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-5 reveal">
+                <article class="glass-light tilt-card rounded-3xl p-6 sm:p-7 flex items-center justify-between gap-4">
+                  <div class="flex items-start gap-4">
+                    <span class="font-script font-bold text-5xl sm:text-6xl text-aubergine leading-none">01</span>
+                    <div>
+                      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-aubergine leading-tight">WEEKLY SKILL<br />SPRINTS</h3>
+                      <p class="text-xs sm:text-sm text-aubergine/75 mt-1.5">Hands-on client builds every week. Zero theory.</p>
+                    </div>
+                  </div>
+                  <!-- Floating Iridescent 3D SVG Glass Prism -->
+                  <svg class="w-16 h-16 shrink-0 orb-float" viewBox="0 0 80 80" fill="none">
+                    <defs>
+                      <linearGradient id="prismG" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#C6F624" stop-opacity="0.7" />
+                        <stop offset="50%" stop-color="#005F6B" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#E6007A" stop-opacity="0.75" />
+                      </linearGradient>
+                    </defs>
+                    <polygon points="40,8 70,64 10,64" fill="url(#prismG)" stroke="#FFFFFF" stroke-width="1.5" />
+                    <line x1="40" y1="8" x2="40" y2="64" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.2" />
+                  </svg>
+                </article>
+              </div>
+              <div class="hidden lg:block lg:col-span-7"></div>
+            </div>
+
+            <!-- ROW 2: Dedicated Photo Slot 03 (Left) + Card 02 (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-5 flex justify-center lg:justify-end reveal">
+                <!-- PHOTO SLOT 03: Tilted Taped Frame with Architectural Crop Marks (+) -->
+                <div class="photo-slot relative group w-60 sm:w-64 -rotate-3 hover:rotate-0 transition-transform duration-300">
+                  <span class="absolute -top-3 -left-3 font-mono text-xs text-aubergine/50">+</span>
+                  <span class="absolute -top-3 -right-3 font-mono text-xs text-aubergine/50">+</span>
+                  <span class="absolute -bottom-3 -left-3 font-mono text-xs text-aubergine/50">+</span>
+                  <span class="absolute -bottom-3 -right-3 font-mono text-xs text-aubergine/50">+</span>
+                  <div class="p-2 bg-white/90 rounded-xl shadow-lg border border-aubergine/15">
+                    <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-gradient-to-br from-teal/25 to-aubergine/25">
+                      <img
+                        id="photo-slot-3"
+                        src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80"
+                        alt="Workshop Photo Slot"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.opacity='0'"
+                      />
+                      <button type="button" data-upload-target="photo-slot-3" title="Upload workshop photo" class="photo-upload-btn absolute bottom-2 right-2 w-8 h-8 rounded-full bg-aubergine/85 text-alabaster flex items-center justify-center hover:bg-orchid">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      </button>
+                    </div>
+                    <p class="font-mono text-[9px] uppercase tracking-widest text-aubergine/65 text-center mt-1.5">WORKSHOP PHOTO SLOT</p>
+                  </div>
+                </div>
+              </div>
+              <div class="hidden lg:block lg:col-span-2"></div>
+              <div class="lg:col-span-5 reveal">
+                <article class="glass-light tilt-card rounded-3xl p-6 sm:p-7 flex items-center justify-between gap-4">
+                  <div class="flex items-start gap-4">
+                    <span class="font-script font-bold text-5xl sm:text-6xl text-aubergine leading-none">02</span>
+                    <div>
+                      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-aubergine leading-tight">LIVE CLIENT<br />PIPELINE</h3>
+                      <p class="text-xs sm:text-sm text-aubergine/75 mt-1.5">Work with real startups and campus brands.</p>
+                    </div>
+                  </div>
+                  <!-- Frosted Mini-UI Brief Card -->
+                  <div class="w-24 shrink-0 rounded-xl bg-white/80 border border-aubergine/10 p-2.5 space-y-1.5 shadow-sm">
+                    <div class="h-1.5 w-10 rounded bg-teal/60"></div>
+                    <div class="h-1.5 w-16 rounded bg-aubergine/15"></div>
+                    <div class="h-1.5 w-12 rounded bg-aubergine/15"></div>
+                    <div class="flex justify-end pt-1">
+                      <span class="w-4 h-1.5 rounded-full bg-emerald-500"></span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- ROW 3: Card 03 (Left) + Dedicated Photo Slot 04 (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-5 reveal">
+                <article class="glass-light tilt-card rounded-3xl p-6 sm:p-7 flex items-center justify-between gap-4">
+                  <div class="flex items-start gap-4">
+                    <span class="font-script font-bold text-5xl sm:text-6xl text-aubergine leading-none">03</span>
+                    <div>
+                      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-aubergine leading-tight">HONEST PORTFOLIO<br />ROASTS</h3>
+                      <p class="text-xs sm:text-sm text-aubergine/75 mt-1.5">Direct critique. Pure craft.</p>
+                    </div>
+                  </div>
+                  <!-- Floating 3D Optical Glass Lens -->
+                  <svg class="w-14 h-14 shrink-0 orb-float" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="24" fill="url(#prismG)" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2" />
+                    <path d="M20 24 C 24 18, 34 16, 42 20" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                </article>
+              </div>
+              <div class="hidden lg:block lg:col-span-2"></div>
+              <div class="lg:col-span-5 flex justify-center lg:justify-start reveal">
+                <!-- PHOTO SLOT 04: Tilted Taped Frame with Architectural Crop Marks (+) -->
+                <div class="photo-slot relative group w-60 sm:w-64 rotate-3 hover:rotate-0 transition-transform duration-300">
+                  <span class="absolute -top-3 -left-3 font-mono text-xs text-white/60">+</span>
+                  <span class="absolute -top-3 -right-3 font-mono text-xs text-white/60">+</span>
+                  <span class="absolute -bottom-3 -left-3 font-mono text-xs text-white/60">+</span>
+                  <span class="absolute -bottom-3 -right-3 font-mono text-xs text-white/60">+</span>
+                  <div class="p-2 bg-white/90 rounded-xl shadow-xl border border-aubergine/15">
+                    <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-gradient-to-br from-orchid/25 to-aubergine/30">
+                      <img
+                        id="photo-slot-4"
+                        src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+                        alt="Team Sprint Picture"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.opacity='0'"
+                      />
+                      <button type="button" data-upload-target="photo-slot-4" title="Upload team sprint photo" class="photo-upload-btn absolute bottom-2 right-2 w-8 h-8 rounded-full bg-aubergine/85 text-alabaster flex items-center justify-center hover:bg-orchid">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      </button>
+                    </div>
+                    <p class="font-mono text-[9px] uppercase tracking-widest text-aubergine/70 text-center mt-1.5">TEAM SPRINT PICTURE</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROW 4: Card 04 (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="hidden lg:block lg:col-span-7"></div>
+              <div class="lg:col-span-5 reveal">
+                <article class="glass-light tilt-card rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-start gap-4">
+                    <span class="font-script font-bold text-5xl sm:text-6xl text-aubergine leading-none">04</span>
+                    <div>
+                      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-aubergine leading-tight">CONTRACTS<br />&amp; PAYDAYS</h3>
+                      <p class="text-xs sm:text-sm text-aubergine/75 mt-1.5">Pricing, pitching, and getting paid.</p>
+                    </div>
+                  </div>
+                  <!-- Apple-Pay-Style Frosted Invoice Card -->
+                  <div class="rounded-xl bg-white/90 border border-aubergine/10 px-3.5 py-2.5 shadow-sm shrink-0">
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="font-mono text-[10px] text-aubergine/60">Invoice</span>
+                      <span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center font-bold">&#10003;</span>
+                    </div>
+                    <p class="text-sm font-bold text-aubergine mt-0.5">₹15,000 &bull; <span class="text-emerald-600">Paid</span></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- =========================================================
+             CHOOSE YOUR CRAFT / THE SKILL GUILDS (DARK GLASS)
+             ========================================================= -->
+        <div id="guilds" class="pt-28 sm:pt-36 text-alabaster">
+          <div class="text-center mb-12 reveal">
+            <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white">
+              CHOOSE YOUR CRAFT
+            </h2>
+            <p class="font-mono text-xs uppercase tracking-[0.25em] text-white/60 mt-2">
+              THE <span class="text-chartreuse font-semibold">SKILL GUILDS</span>
+            </p>
+          </div>
+
+          <!-- 4 Dark Frosted-Glass Guild Cards with 3D Sculptural Orbs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="guild-cards">
+            <!-- 1. DESIGN -->
+            <button data-guild="design" class="guild-card active glass-dark tilt-card rounded-3xl p-6 text-center flex flex-col items-center gap-4 focus:outline-none">
+              <svg class="w-24 h-24 orb-float" viewBox="0 0 100 100" fill="none">
+                <defs>
+                  <radialGradient id="orbDesign" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+                    <stop offset="45%" stop-color="#E6007A" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#1B1026" stop-opacity="0.9" />
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="28" fill="url(#orbDesign)" />
+                <ellipse cx="50" cy="50" rx="40" ry="15" stroke="#C6F624" stroke-width="2" stroke-opacity="0.7" transform="rotate(-24 50 50)" />
+                <ellipse cx="50" cy="50" rx="38" ry="14" stroke="#E6007A" stroke-width="2" transform="rotate(32 50 50)" />
+              </svg>
+              <div>
+                <h3 class="font-display font-extrabold text-2xl tracking-wide text-orchid">DESIGN</h3>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-white/55 mt-1">UI/UX &bull; BRANDING &bull; SYSTEMS</p>
+              </div>
+            </button>
+
+            <!-- 2. ENGINEERING -->
+            <button data-guild="engineering" class="guild-card glass-dark tilt-card rounded-3xl p-6 text-center flex flex-col items-center gap-4 focus:outline-none">
+              <svg class="w-24 h-24 orb-float" viewBox="0 0 100 100" fill="none">
+                <defs>
+                  <radialGradient id="orbEng" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#A5F3FC" />
+                    <stop offset="50%" stop-color="#005F6B" />
+                    <stop offset="100%" stop-color="#1B1026" />
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="30" fill="url(#orbEng)" />
+                <g class="orb-spin" stroke="#A5F3FC" stroke-width="1.2" stroke-opacity="0.8">
+                  <polygon points="50,24 72,38 72,62 50,76 28,62 28,38" fill="none" />
+                  <line x1="50" y1="24" x2="50" y2="76" />
+                  <line x1="28" y1="38" x2="72" y2="62" />
+                  <line x1="72" y1="38" x2="28" y2="62" />
+                </g>
+              </svg>
+              <div>
+                <h3 class="font-display font-extrabold text-2xl tracking-wide text-cyan-300">ENGINEERING</h3>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-white/55 mt-1">WEB &bull; ARCHITECTURE &bull; FULLSTACK</p>
+              </div>
+            </button>
+
+            <!-- 3. VIDEO & MOTION -->
+            <button data-guild="video" class="guild-card glass-dark tilt-card rounded-3xl p-6 text-center flex flex-col items-center gap-4 focus:outline-none">
+              <svg class="w-24 h-24 orb-float" viewBox="0 0 100 100" fill="none">
+                <defs>
+                  <radialGradient id="orbVideo" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#F4FFAE" />
+                    <stop offset="50%" stop-color="#C6F624" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#1B1026" />
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="24" fill="url(#orbVideo)" />
+                <ellipse cx="50" cy="50" rx="42" ry="14" stroke="#C6F624" stroke-width="1.8" transform="rotate(18 50 50)" />
+                <ellipse cx="50" cy="50" rx="42" ry="14" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.6" transform="rotate(-38 50 50)" />
+              </svg>
+              <div>
+                <h3 class="font-display font-extrabold text-2xl tracking-wide text-chartreuse">VIDEO &amp; MOTION</h3>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-white/55 mt-1">CINEMATIC &bull; EDITING &bull; 3D</p>
+              </div>
+            </button>
+
+            <!-- 4. GROWTH & COPY -->
+            <button data-guild="growth" class="guild-card glass-dark tilt-card rounded-3xl p-6 text-center flex flex-col items-center gap-4 focus:outline-none">
+              <svg class="w-24 h-24 orb-float" viewBox="0 0 100 100" fill="none">
+                <defs>
+                  <radialGradient id="orbGrowth" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="55%" stop-color="#D8B4FE" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#E6007A" stop-opacity="0.6" />
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="28" fill="url(#orbGrowth)" />
+                <path d="M22 44 Q 50 32, 78 44 M22 56 Q 50 44, 78 56 M26 66 Q 50 56, 74 66" stroke="#1B1026" stroke-width="3" stroke-opacity="0.45" />
+              </svg>
+              <div>
+                <h3 class="font-display font-extrabold text-2xl tracking-wide text-white">GROWTH &amp; COPY</h3>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-white/55 mt-1">STRATEGY &bull; NARRATIVE &bull; AUDIENCE</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Interactive Dark-Glass Guild Brief Panel -->
+          <div id="guild-brief-panel" class="glass-dark rounded-3xl p-6 sm:p-9 mt-6 transition-opacity duration-200">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-4">
+                <div class="flex items-center gap-3">
+                  <span id="gb-badge" class="px-3 py-1 rounded-full bg-orchid/20 border border-orchid/40 font-mono text-[11px] uppercase tracking-wider text-orchid font-semibold"></span>
+                  <span id="gb-rate" class="font-mono text-xs text-chartreuse"></span>
+                </div>
+                <h3 id="gb-title" class="font-display font-extrabold text-3xl sm:text-4xl text-white"></h3>
+                <p id="gb-desc" class="text-sm sm:text-base text-white/75 leading-relaxed"></p>
+                <div class="flex flex-wrap gap-2 pt-1" id="gb-tools"></div>
+              </div>
+              <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/10 pt-5 lg:pt-0 lg:pl-7 space-y-4">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-white/50">Guild Lead</p>
+                  <p id="gb-lead" class="text-lg font-bold text-white mt-0.5"></p>
+                  <p id="gb-lead-meta" class="font-mono text-xs text-white/60"></p>
+                </div>
+                <button data-open-modal="join-modal" class="w-full py-3 rounded-full bg-chartreuse text-aubergine font-bold text-sm hover:scale-[1.02] active:scale-95 transition-transform">
+                  Apply to this Guild &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 3 — STUDENT SHOWCASE, EVENTS, HIRE PORTAL, FAQ & FOOTER
+         (VELVETY MIDNIGHT AUBERGINE #1B1026)
+         ========================================================= -->
+    <section id="showcase" class="relative bg-aubergine text-alabaster pt-12 pb-20 overflow-hidden">
+      <!-- Refined Ambient Radial Glows -->
+      <div class="absolute top-0 right-0 w-[30rem] h-[30rem] rounded-full bg-teal/25 blur-[130px] pointer-events-none"></div>
+      <div class="absolute bottom-24 left-0 w-[26rem] h-[26rem] rounded-full bg-orchid/15 blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <!-- Eyebrow & Huge Chartreuse Headline + Slanted Handwritten Note -->
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-white/55">
+            03 &bull; STUDENT SHOWCASE // LIVE CLIENT WORK
+          </p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mt-2">
+            <h2 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl leading-[0.9] text-chartreuse">
+              PROOF WE<br />ACTUALLY SHIP.
+            </h2>
+            <p class="font-hand text-2xl text-white/85 -rotate-3 md:pb-3">
+              click any frame to inspect case study &#8599;
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimalist Steel Gallery Wire + 4 Swaying Clipped Photo Frames (Slots 5–8) -->
+      <div class="relative pt-8 pb-12">
+        <!-- Steel Wire SVG -->
+        <svg class="absolute top-6 left-0 w-full h-14 pointer-events-none z-0" viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none">
+          <path d="M0 10 Q 720 55, 1440 10" stroke="rgba(255,255,255,0.32)" stroke-width="2" />
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+          <div id="gallery-wire-grid" class="flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-6 pt-4">
+            <!-- Populated by JS with 4 Clipped Frames -->
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           ASYMMETRIC SPLIT: EVENT PASSES & GLOWING HIRE PORTAL
+           ========================================================= -->
+      <div id="events" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Left: Two Angled Tactile Frosted Event Passes -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Pass 1: Light Frosted Alabaster -->
+            <div class="reveal event-pass bg-alabaster text-aubergine rounded-2xl p-6 sm:p-7 -rotate-2 hover:rotate-0 transition-transform duration-300 shadow-2xl flex items-center justify-between gap-4">
+              <div class="space-y-1.5 pr-4 border-r-2 border-dashed border-aubergine/20 flex-1">
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                  48-HOUR PORTFOLIO<br />JAM &mdash; OCT 24–26
+                </h3>
+                <p class="text-xs sm:text-sm text-aubergine/70">Intensive Live Build &bull; Peer Critique</p>
+                <div class="pt-2">
+                  <button class="rsvp-btn px-5 py-2 rounded-full bg-chartreuse text-aubergine font-bold text-xs sm:text-sm hover:scale-105 active:scale-95 transition-transform">
+                    RSVP &rarr;
+                  </button>
+                </div>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-aubergine/45 [writing-mode:vertical-rl] rotate-180">
+                PASS 01 // LAB
+              </div>
+            </div>
+
+            <!-- Pass 2: Deep Peacock Teal Frosted -->
+            <div class="reveal event-pass bg-gradient-to-br from-teal to-[#0A3842] text-white rounded-2xl p-6 sm:p-7 rotate-2 hover:rotate-0 transition-transform duration-300 shadow-2xl border border-white/15 flex items-center justify-between gap-4">
+              <div class="space-y-1.5 pr-4 border-r-2 border-dashed border-white/20 flex-1">
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                  CLIENT PRICING &amp;<br />OUTREACH &mdash; NOV 02
+                </h3>
+                <p class="text-xs sm:text-sm text-white/75">Negotiation Frameworks &bull; Proposals</p>
+                <div class="pt-2">
+                  <button class="rsvp-btn px-5 py-2 rounded-full bg-chartreuse text-aubergine font-bold text-xs sm:text-sm hover:scale-105 active:scale-95 transition-transform">
+                    RSVP &rarr;
+                  </button>
+                </div>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-white/45 [writing-mode:vertical-rl] rotate-180">
+                PASS 02 // LIVE
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Surreal 3D Architectural Glowing Wireframe Hire Portal -->
+          <div class="lg:col-span-6 reveal">
+            <div class="hire-portal relative rounded-3xl p-8 sm:p-12 border border-orchid/50 overflow-hidden text-center">
+              <!-- Architectural 3D Perspective Grid SVG -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 400 280" fill="none" preserveAspectRatio="none">
+                <rect x="40" y="32" width="320" height="216" stroke="#E6007A" stroke-width="1" />
+                <rect x="85" y="64" width="230" height="152" stroke="#005F6B" stroke-width="1" />
+                <line x1="0" y1="0" x2="85" y2="64" stroke="#E6007A" stroke-width="1" />
+                <line x1="400" y1="0" x2="315" y2="64" stroke="#005F6B" stroke-width="1" />
+                <line x1="0" y1="280" x2="85" y2="216" stroke="#E6007A" stroke-width="1" />
+                <line x1="400" y1="280" x2="315" y2="216" stroke="#005F6B" stroke-width="1" />
+              </svg>
+
+              <div class="relative z-10 space-y-6">
+                <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-chartreuse">For Startups &amp; Alumni Founders</p>
+                <h3 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[0.95]">
+                  NEED VETTED<br />STUDENT<br />FREELANCERS?
+                </h3>
+                <button data-open-modal="hire-modal" class="px-7 py-3.5 rounded-full bg-white text-aubergine font-bold text-sm sm:text-base shadow-xl hover:bg-chartreuse transition-colors">
+                  Hire Arrna Talent &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =========================================================
+           MINIMAL DARK-GLASS FAQ ACCORDION
+           ========================================================= -->
+      <div id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 relative z-10">
+        <div class="text-center mb-10 reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-orchid">04 &bull; QUESTIONS</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-1">FREQUENTLY ASKED</h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item glass-dark rounded-2xl px-6" data-open="true">
+            <button class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-base sm:text-lg text-white">Do I need prior experience?</span>
+              <span class="faq-icon font-mono text-xl text-chartreuse transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pb-5 text-sm text-white/70 leading-relaxed">
+                  No. Most members join with raw curiosity and zero client history. Show up to weekly sprints, ship real work, and our Guild Leads will guide you to your first paying client.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-dark rounded-2xl px-6" data-open="false">
+            <button class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-base sm:text-lg text-white">Is there a membership fee?</span>
+              <span class="faq-icon font-mono text-xl text-chartreuse transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pb-5 text-sm text-white/70 leading-relaxed">
+                  Zero rupees. Arrna is completely free for college students, and you keep 100% of every client invoice you earn.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-dark rounded-2xl px-6" data-open="false">
+            <button class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-base sm:text-lg text-white">How much time does it take per week?</span>
+              <span class="faq-icon font-mono text-xl text-chartreuse transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pb-5 text-sm text-white/70 leading-relaxed">
+                  Roughly 3–4 hours a week: one live weekend build sprint plus async critiques on Discord. Sprints pause during exam weeks.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-dark rounded-2xl px-6" data-open="false">
+            <button class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-base sm:text-lg text-white">How do clients hire club members?</span>
+              <span class="faq-icon font-mono text-xl text-chartreuse transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pb-5 text-sm text-white/70 leading-relaxed">
+                  Startups and alumni submit a brief via “Hire Arrna Talent”. Guild Leads match the brief with vetted students who pitch directly and deliver on studio timelines.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MASSIVE WALL-TO-WALL STATEMENT FOOTER
+       ========================================================= -->
+  <footer class="bg-aubergine text-alabaster pt-10 pb-10 border-t border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <!-- Giant Architectural ARRNA. with Interactive Hot Orchid 3D Offset Shadow -->
+      <div class="py-4 select-none overflow-hidden">
+        <div
+          id="giant-arrna"
+          class="font-display font-extrabold text-[27vw] sm:text-[23vw] lg:text-[18rem] leading-[0.82] tracking-tight text-chartreuse transition-transform duration-150"
+          style="text-shadow: 6px 6px 0px #E6007A;"
+        >
+          ARRNA.
+        </div>
+      </div>
+
+      <!-- Clean Footer Bar -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm font-medium text-white/80 pt-6">
+        <a href="#top" class="hover:text-chartreuse transition-colors">Instagram</a>
+        <span class="text-orchid">&#10022;</span>
+        <a href="#top" class="hover:text-chartreuse transition-colors">Discord</a>
+        <span class="text-orchid">&#10022;</span>
+        <a href="#top" class="hover:text-chartreuse transition-colors">LinkedIn</a>
+        <span class="text-orchid">&#10022;</span>
+        <button data-open-modal="join-modal" class="text-chartreuse hover:underline font-semibold">Join Arrna &rarr;</button>
+      </div>
+
+      <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/40 mt-6">
+        ARRNA COLLEGE FREELANCING COLLECTIVE &copy; 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       WORKING INTERACTIVE MODALS
+       ========================================================= -->
+  <!-- 1. Join Arrna Modal -->
+  <div id="join-modal" class="modal-backdrop fixed inset-0 z-[80] bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4" aria-hidden="true">
+    <div class="modal-card bg-aubergine text-alabaster border border-white/15 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-chartreuse">Student Application</span>
+          <h3 class="font-display font-extrabold text-3xl text-white">JOIN ARRNA</h3>
+        </div>
+        <button data-close-modal class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">&times;</button>
+      </div>
+
+      <form id="join-form" class="space-y-3.5">
+        <input type="text" required placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-chartreuse" />
+        <input type="email" required placeholder="College Email" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-chartreuse" />
+        <div class="grid grid-cols-2 gap-3">
+          <input type="text" required placeholder="Year & Major" class="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-chartreuse" />
+          <select class="w-full px-3.5 py-3 rounded-xl bg-[#271836] border border-white/15 text-sm text-white focus:outline-none focus:border-chartreuse">
+            <option>Design Guild</option>
+            <option>Engineering Guild</option>
+            <option>Video &amp; Motion</option>
+            <option>Growth &amp; Copy</option>
+          </select>
+        </div>
+        <input type="url" placeholder="Portfolio / GitHub / LinkedIn (Optional)" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-chartreuse" />
+        <button type="submit" class="w-full py-3.5 rounded-full bg-chartreuse text-aubergine font-bold text-sm hover:scale-[1.01] transition-transform">
+          Submit Application &rarr;
+        </button>
+      </form>
+
+      <div id="join-success" class="hidden text-center py-8 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-chartreuse text-aubergine font-bold text-xl flex items-center justify-center mx-auto">&#10003;</div>
+        <h4 class="font-display font-extrabold text-3xl text-white">APPLICATION RECEIVED</h4>
+        <p class="text-sm text-white/70">Watch your college inbox for our Discord invite and this weekend’s sprint brief.</p>
+        <button data-close-modal class="mt-2 px-6 py-2 rounded-full border border-white/20 text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hire Arrna Talent Modal -->
+  <div id="hire-modal" class="modal-backdrop fixed inset-0 z-[80] bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4" aria-hidden="true">
+    <div class="modal-card bg-aubergine text-alabaster border border-orchid/40 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-orchid">Client Project Brief</span>
+          <h3 class="font-display font-extrabold text-3xl text-white">HIRE ARRNA TALENT</h3>
+        </div>
+        <button data-close-modal class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">&times;</button>
+      </div>
+
+      <form id="hire-form" class="space-y-3.5">
+        <input type="text" required placeholder="Your Name & Company / Startup" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-orchid" />
+        <input type="email" required placeholder="Work Email" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-orchid" />
+        <div class="grid grid-cols-2 gap-3">
+          <select class="w-full px-3.5 py-3 rounded-xl bg-[#271836] border border-white/15 text-sm text-white">
+            <option>UI/UX &amp; Branding</option>
+            <option>Web &amp; Fullstack</option>
+            <option>Video &amp; Motion</option>
+            <option>Growth &amp; Copy</option>
+          </select>
+          <select class="w-full px-3.5 py-3 rounded-xl bg-[#271836] border border-white/15 text-sm text-white">
+            <option>₹10k – ₹25k</option>
+            <option>₹25k – ₹50k</option>
+            <option>₹50k+</option>
+          </select>
+        </div>
+        <textarea rows="3" required placeholder="Describe deliverables & timeline..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-orchid"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-white text-aubergine font-bold text-sm hover:bg-chartreuse transition-colors">
+          Send Brief to Guild Leads &rarr;
+        </button>
+      </form>
+
+      <div id="hire-success" class="hidden text-center py-8 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-orchid text-white font-bold text-xl flex items-center justify-center mx-auto">&#10003;</div>
+        <h4 class="font-display font-extrabold text-3xl text-white">BRIEF RECEIVED</h4>
+        <p class="text-sm text-white/70">Our Guild Leads will match you with 2–3 vetted student creators within 24 hours.</p>
+        <button data-close-modal class="mt-2 px-6 py-2 rounded-full border border-white/20 text-xs font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Case Study Inspector Modal -->
+  <div id="case-modal" class="modal-backdrop fixed inset-0 z-[80] bg-black/70 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4" aria-hidden="true">
+    <div class="modal-card bg-aubergine text-alabaster border border-white/15 w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative h-56 bg-teal/20">
+        <img id="case-img" src="" alt="Case Study" class="w-full h-full object-cover" />
+        <button data-close-modal class="absolute top-4 right-4 w-9 h-9 rounded-full bg-aubergine/80 text-white flex items-center justify-center text-lg">&times;</button>
+        <button id="case-replace-photo" type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-aubergine/85 border border-white/20 text-xs font-mono text-white hover:bg-orchid">
+          Replace Photo
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="case-label" class="px-3 py-1 rounded-full bg-white/10 font-mono text-[10px] uppercase tracking-wider text-chartreuse"></span>
+          <span id="case-impact" class="px-3 py-1 rounded-full bg-orchid/20 font-mono text-[10px] uppercase tracking-wider text-orchid font-semibold"></span>
+        </div>
+        <h3 id="case-title" class="font-display font-extrabold text-3xl sm:text-4xl text-white"></h3>
+        <p id="case-desc" class="text-sm text-white/75 leading-relaxed"></p>
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+          <div>
+            <p id="case-creator" class="font-semibold text-white text-sm"></p>
+            <p id="case-role" class="font-mono text-xs text-white/55"></p>
+          </div>
+          <button data-open-modal="hire-modal" class="px-5 py-2 rounded-full bg-chartreuse text-aubergine font-bold text-xs">
+            Hire Similar Talent
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE STORYTELLING, 3D PHYSICS & PHOTO UPLOAD ENGINE
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------
+         1. INTRO SWEEP CURTAIN (1.1s + Click to Skip)
+         ------------------------------------------------------- */
+      const curtain = document.getElementById('intro-curtain');
+      let cleared = false;
+      function clearIntro() {
+        if (cleared) return;
+        cleared = true;
+        curtain.classList.add('cleared');
+        setTimeout(() => (curtain.style.display = 'none'), 900);
+      }
+      setTimeout(clearIntro, 1100);
+      curtain.addEventListener('click', clearIntro);
+
+      /* -------------------------------------------------------
+         2. ADAPTIVE LIGHT-TO-DARK APPLE NAVBAR
+         ------------------------------------------------------- */
+      const navPill = document.getElementById('navbar-pill');
+      const guildsSection = document.getElementById('guilds');
+      function updateNavbarTheme() {
+        const rect = guildsSection.getBoundingClientRect();
+        if (rect.top < 140) {
+          navPill.classList.remove('light-glass');
+          navPill.classList.add('dark-glass');
+        } else {
+          navPill.classList.add('light-glass');
+          navPill.classList.remove('dark-glass');
+        }
+      }
+      window.addEventListener('scroll', updateNavbarTheme, { passive: true });
+      updateNavbarTheme();
+
+      /* -------------------------------------------------------
+         3. MAGNETIC CURSOR HALO (DESKTOP)
+         ------------------------------------------------------- */
+      const halo = document.getElementById('cursor-halo');
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        document.addEventListener('mousemove', (e) => {
+          halo.style.opacity = '1';
+          halo.style.left = `${e.clientX}px`;
+          halo.style.top = `${e.clientY}px`;
+          const isInteractive = e.target.closest('a, button, .gallery-frame');
+          halo.classList.toggle('active', Boolean(isInteractive));
+        });
+      }
+
+      /* -------------------------------------------------------
+         4. HERO 3D LAPTOP PARALLAX & AUTO-CYCLING WIN PILL
+         ------------------------------------------------------- */
+      const laptop3d = document.getElementById('hero-laptop-3d');
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        document.getElementById('hero').addEventListener('mousemove', (e) => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 14;
+          const y = (e.clientY / window.innerHeight - 0.5) * -12;
+          laptop3d.style.transform = `rotateY(${-10 + x}deg) rotateX(${6 + y}deg)`;
+        });
+      }
+
+      const wins = [
+        { label: 'Client Invoice', value: 'Paid — ₹15,000' },
+        { label: 'Brand Kit Shipped', value: 'Closed — ₹22,000' },
+        { label: 'Portfolio Roasted', value: 'Approved & Live ✓' }
+      ];
+      let winIdx = 0;
+      const winPill = document.getElementById('hero-win-pill');
+      setInterval(() => {
+        winPill.style.opacity = '0';
+        winPill.style.transform = 'translateY(-8px)';
+        setTimeout(() => {
+          winIdx = (winIdx + 1) % wins.length;
+          document.getElementById('pill-label').textContent = wins[winIdx].label;
+          document.getElementById('pill-value').textContent = wins[winIdx].value;
+          winPill.style.opacity = '1';
+          winPill.style.transform = 'translateY(0)';
+        }, 280);
+      }, 3200);
+
+      /* -------------------------------------------------------
+         5. SCROLL-LINKED RIBBON SPINE DRAWING & REVEALS
+         ------------------------------------------------------- */
+      const spinePaths = ['ribbon-silk-1', 'ribbon-silk-2', 'ribbon-ink']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      spinePaths.forEach((p) => {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+      });
+      const spineWrap = document.getElementById('story-spine-wrap');
+      window.addEventListener('scroll', () => {
+        const rect = spineWrap.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const progress = Math.min(Math.max((vh * 0.75 - rect.top) / (rect.height + vh * 0.2), 0), 1);
+        spinePaths.forEach((p) => {
+          const len = p.getTotalLength();
+          p.style.strokeDashoffset = len * (1 - progress);
+        });
+      }, { passive: true });
+
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            revealObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+      /* -------------------------------------------------------
+         6. 3D TILT CARDS
+         ------------------------------------------------------- */
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+            card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* -------------------------------------------------------
+         7. INTERACTIVE SKILL GUILDS PANEL
+         ------------------------------------------------------- */
+      const guildData = {
+        design: {
+          badge: 'Design Guild',
+          rate: 'Avg. Project: ₹15k – ₹35k',
+          title: 'Product Interfaces, Brand Kits & Design Systems',
+          desc: 'Master high-contrast editorial layouts, Figma component architecture, and pitch decks that let you charge studio rates before graduation.',
+          tools: ['Figma', 'Framer', 'Spline 3D', 'Illustrator', 'Design Systems'],
+          lead: 'Ananya Verma',
+          meta: "B.Des '27 • 14+ Client Projects"
+        },
+        engineering: {
+          badge: 'Engineering Guild',
+          rate: 'Avg. Project: ₹20k – ₹60k',
+          title: 'Production Web Apps, Fullstack MVPs & Motion',
+          desc: 'Build fast, responsive websites and SaaS products for seed-stage founders. Learn clean architecture, deployment, and client handover.',
+          tools: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'Supabase'],
+          lead: 'Rohan Deshmukh',
+          meta: "B.Tech CS '26 • ₹1.8L Earned"
+        },
+        video: {
+          badge: 'Video & Motion Guild',
+          rate: 'Avg. Retainer: ₹18k/mo',
+          title: 'Launch Films, 3D Motion & High-Retention Edits',
+          desc: 'Craft scroll-stopping product launch videos, kinetic typography reels, and sound-designed brand stories for startups and creators.',
+          tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Blender'],
+          lead: 'Kabir Mehta',
+          meta: "Mass Comm '27 • 3M+ Views"
+        },
+        growth: {
+          badge: 'Growth & Copy Guild',
+          rate: 'Avg. Retainer: ₹15k/mo',
+          title: 'Conversion Copy, Founder Ghostwriting & Outreach',
+          desc: 'Write landing pages that convert, build cold-outreach engines that book founder calls, and run newsletter growth sprints.',
+          tools: ['Conversion Copy', 'Cold Outreach', 'LinkedIn Strategy', 'GA4'],
+          lead: 'Meera Kulkarni',
+          meta: "Economics '26 • 9 Active Retainers"
+        }
+      };
+
+      const gbPanel = document.getElementById('guild-brief-panel');
+      function setGuild(key) {
+        const g = guildData[key];
+        gbPanel.style.opacity = '0.35';
+        setTimeout(() => {
+          document.getElementById('gb-badge').textContent = g.badge;
+          document.getElementById('gb-rate').textContent = g.rate;
+          document.getElementById('gb-title').textContent = g.title;
+          document.getElementById('gb-desc').textContent = g.desc;
+          document.getElementById('gb-lead').textContent = g.lead;
+          document.getElementById('gb-lead-meta').textContent = g.meta;
+          document.getElementById('gb-tools').innerHTML = g.tools
+            .map((t) => `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-xs text-white/90">${t}</span>`)
+            .join('');
+          gbPanel.style.opacity = '1';
+        }, 150);
+      }
+      document.querySelectorAll('#guild-cards .guild-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('#guild-cards .guild-card').forEach((c) => c.classList.remove('active'));
+          card.classList.add('active');
+          setGuild(card.dataset.guild);
+        });
+      });
+      setGuild('design');
+
+      /* -------------------------------------------------------
+         8. GALLERY WIRE FRAMES (SLOTS 5–8) + CASE STUDY MODAL
+         ------------------------------------------------------- */
+      const showcaseItems = [
+        {
+          id: 'photo-slot-5',
+          label: 'PROJECT 01 • UI/UX',
+          title: 'Neev Fintech Mobile Dashboard',
+          impact: '₹24,000 Client Build',
+          creator: 'Ananya Verma',
+          role: "Design Guild • B.Des '27",
+          desc: 'End-to-end mobile banking UI, interactive Figma prototype, and dark-mode design system shipped for a student-focused fintech startup.',
+          img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80',
+          sway: 'sway-a'
+        },
+        {
+          id: 'photo-slot-6',
+          label: 'PROJECT 02 • BRANDING',
+          title: 'Kala Minimalist Packaging Kit',
+          impact: '₹18,000 Identity',
+          creator: 'Siddharth Rao',
+          role: "Design Guild • Visual Arts '26",
+          desc: 'Complete monochrome typography system, embossed packaging dielines, and social launch templates for a D2C studio brand.',
+          img: 'https://images.unsplash.com/photo-1636955840493-f43a02bfa064?auto=format&fit=crop&w=600&q=80',
+          sway: 'sway-b'
+        },
+        {
+          id: 'photo-slot-7',
+          label: 'MEMBER WIN • ₹15K',
+          title: 'First Paid SaaS Landing Page',
+          impact: 'Closed in 14 Days',
+          creator: 'Rohan Deshmukh',
+          role: "Engineering Guild • B.Tech CS '26",
+          desc: 'Built a responsive Next.js + Tailwind marketing site for an alumni founder after pitching through Arrna’s cold-outreach sprint.',
+          img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
+          sway: 'sway-a'
+        },
+        {
+          id: 'photo-slot-8',
+          label: 'STUDIO SPRINT SNAP',
+          title: '48-Hour Campus Portfolio Jam',
+          impact: '32 Portfolios Shipped',
+          creator: 'Arrna Collective',
+          role: 'Weekend Studio Session',
+          desc: 'Late-night design and code critiques where freshmen and seniors paired up to ship live portfolios before Sunday midnight.',
+          img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80',
+          sway: 'sway-b'
+        }
+      ];
+
+      const wireGrid = document.getElementById('gallery-wire-grid');
+      wireGrid.innerHTML = showcaseItems.map((item, idx) => `
+        <div class="gallery-frame ${item.sway} photo-slot relative shrink-0 w-[250px] lg:w-auto snap-center cursor-pointer pt-5" data-case-idx="${idx}">
+          <!-- Metallic Binder Clip SVG -->
+          <svg class="w-8 h-9 absolute top-0 left-1/2 -translate-x-1/2 z-20 drop-shadow-md" viewBox="0 0 36 40" fill="none">
+            <path d="M12 16 C 10 4, 26 4, 24 16" stroke="#D4D4D8" stroke-width="2" />
+            <rect x="6" y="15" width="24" height="16" rx="2" fill="#27272A" stroke="#71717A" stroke-width="1.5" />
+          </svg>
+          <div class="glass-dark rounded-2xl p-2.5 shadow-2xl">
+            <div class="relative aspect-[4/4] rounded-xl overflow-hidden bg-gradient-to-br from-teal/30 to-orchid/30">
+              <img id="${item.id}" src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.style.opacity='0'" />
+              <button type="button" data-upload-target="${item.id}" title="Replace frame photo" class="photo-upload-btn absolute bottom-2 right-2 w-8 h-8 rounded-full bg-aubergine/85 text-white flex items-center justify-center hover:bg-orchid z-20">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-white/70 text-center mt-2.5">${item.label}</p>
+          </div>
+        </div>
+      `).join('');
+
+      let activeCaseSlotId = null;
+      document.querySelectorAll('.gallery-frame').forEach((frame) => {
+        frame.addEventListener('click', (e) => {
+          if (e.target.closest('[data-upload-target]')) return;
+          const item = showcaseItems[parseInt(frame.dataset.caseIdx, 10)];
+          activeCaseSlotId = item.id;
+          document.getElementById('case-img').src = document.getElementById(item.id).src;
+          document.getElementById('case-label').textContent = item.label;
+          document.getElementById('case-impact').textContent = item.impact;
+          document.getElementById('case-title').textContent = item.title;
+          document.getElementById('case-desc').textContent = item.desc;
+          document.getElementById('case-creator').textContent = item.creator;
+          document.getElementById('case-role').textContent = item.role;
+          openModal('case-modal');
+        });
+      });
+
+      /* -------------------------------------------------------
+         9. LOCAL PHOTO UPLOAD ENGINE (ALL 8 SLOTS)
+         ------------------------------------------------------- */
+      const fileInput = document.getElementById('global-photo-input');
+      let currentTargetImgId = null;
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-upload-target]');
+        if (!btn) return;
+        e.stopPropagation();
+        currentTargetImgId = btn.dataset.uploadTarget;
+        fileInput.click();
+      });
+
+      document.getElementById('case-replace-photo').addEventListener('click', () => {
+        if (!activeCaseSlotId) return;
+        currentTargetImgId = activeCaseSlotId;
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !currentTargetImgId) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const targetEl = document.getElementById(currentTargetImgId);
+          if (targetEl) {
+            targetEl.src = ev.target.result;
+            targetEl.style.opacity = '1';
+          }
+          if (activeCaseSlotId === currentTargetImgId) {
+            document.getElementById('case-img').src = ev.target.result;
+          }
+        };
+        reader.readAsDataURL(file);
+        fileInput.value = '';
+      });
+
+      /* -------------------------------------------------------
+         10. EVENT RSVP TOGGLE + CELEBRATORY SPARKLES
+         ------------------------------------------------------- */
+      function fireSparkles(x, y) {
+        const colors = ['#C6F624', '#E6007A', '#005F6B', '#FFFFFF'];
+        for (let i = 0; i < 18; i++) {
+          const s = document.createElement('span');
+          s.className = 'sparkle';
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.random() * 75 + 25;
+          s.style.width = `${Math.random() * 6 + 4}px`;
+          s.style.height = `${Math.random() * 6 + 4}px`;
+          s.style.left = `${x}px`;
+          s.style.top = `${y}px`;
+          s.style.background = colors[i % colors.length];
+          s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+          s.style.setProperty('--rot', `${Math.random() * 360}deg`);
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 900);
+        }
+      }
+
+      document.querySelectorAll('.rsvp-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const confirmed = btn.dataset.confirmed === 'true';
+          if (!confirmed) {
+            btn.dataset.confirmed = 'true';
+            btn.textContent = 'CONFIRMED ✓';
+            btn.classList.remove('bg-chartreuse', 'text-aubergine');
+            btn.classList.add('bg-orchid', 'text-white');
+            fireSparkles(e.clientX, e.clientY);
+          } else {
+            btn.dataset.confirmed = 'false';
+            btn.textContent = 'RSVP →';
+            btn.classList.add('bg-chartreuse', 'text-aubergine');
+            btn.classList.remove('bg-orchid', 'text-white');
+          }
+        });
+      });
+
+      /* -------------------------------------------------------
+         11. GIANT ARRNA FOOTER PARALLAX SHADOW
+         ------------------------------------------------------- */
+      const giantArrna = document.getElementById('giant-arrna');
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        document.querySelector('footer').addEventListener('mousemove', (e) => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 14;
+          const y = (e.clientY / window.innerHeight - 0.5) * 10;
+          giantArrna.style.textShadow = `${6 + x}px ${6 + y}px 0px #E6007A`;
+        });
+      }
+
+      /* -------------------------------------------------------
+         12. FAQ ACCORDION, MOBILE DRAWER & MODALS
+         ------------------------------------------------------- */
+      document.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.dataset.open === 'true';
+          document.querySelectorAll('.faq-item').forEach((i) => (i.dataset.open = 'false'));
+          item.dataset.open = isOpen ? 'false' : 'true';
+        });
+      });
+
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        drawer.classList.toggle('translate-x-full');
+      });
+      document.querySelectorAll('.drawer-link').forEach((l) => {
+        l.addEventListener('click', () => drawer.classList.add('translate-x-full'));
+      });
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.classList.add('open');
+        m.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => {
+          m.classList.remove('open');
+          m.setAttribute('aria-hidden', 'true');
+        });
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('[data-open-modal]').forEach((b) => {
+        b.addEventListener('click', () => {
+          closeModals();
+          openModal(b.dataset.openModal);
+        });
+      });
+      document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeModals));
+      document.querySelectorAll('.modal-backdrop').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          if (e.target === b) closeModals();
+        });
+      });
+
+      document.getElementById('join-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.classList.add('hidden');
+        document.getElementById('join-success').classList.remove('hidden');
+        fireSparkles(window.innerWidth / 2, window.innerHeight / 2);
+      });
+      document.getElementById('hire-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.classList.add('hidden');
+        document.getElementById('hire-success').classList.remove('hidden');
+        fireSparkles(window.innerWidth / 2, window.innerHeight / 2);
+      });
+    });
+  </script>
+</body>
+</html>
